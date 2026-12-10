@@ -1,0 +1,74 @@
+// Comments start with //
+ 
+// Variables and types: numbers, strings, booleans, nil
+var name = "Lox";
+var version = 1.0;
+var ready = true;
+var nothing = nil;
+ 
+print "Hello, " + name + "!";
+ 
+// Control flow
+if (version >= 1) {
+  print "stable";
+} else {
+  print "beta";
+}
+ 
+var i = 0;
+while (i < 3) {
+  print i;
+  i = i + 1;
+}
+ 
+for (var j = 0; j < 3; j = j + 1) {
+  print j;
+}
+ 
+// Logical operators: and, or, !
+print true and false;   // false
+print nil or "default"; // default
+ 
+// Functions
+fun add(a, b) {
+  return a + b;
+}
+print add(2, 3); // 5
+ 
+// Closures
+fun makeCounter() {
+  var count = 0;
+  fun increment() {
+    count = count + 1;
+    return count;
+  }
+  return increment;
+}
+ 
+var counter = makeCounter();
+print counter(); // 1
+print counter(); // 2
+ 
+// Classes
+class Animal {
+  init(name) {
+    this.name = name;
+  }
+ 
+  speak() {
+    print this.name + " makes a sound.";
+  }
+}
+ 
+// Inheritance with <, and super
+class Dog < Animal {
+  speak() {
+    super.speak();
+    print this.name + " barks.";
+  }
+}
+ 
+Dog("Rex").speak();
+ 
+// Built-in native function
+print clock(); // seconds since program start
